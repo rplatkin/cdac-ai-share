@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>AI in Commercial Litigation — Source Materials</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #eef1f5;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* CDAC branded banner */
+        .cdac-banner {
+            background: #15233f;
+            color: #fff;
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .cdac-banner .cdac-mark {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .cdac-banner .cdac-mark span {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            font-weight: 400;
+            color: #aeb9cc;
+            margin-top: 3px;
+        }
+        .cdac-banner .series-mark {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #c9a35a;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 44px 50px 32px;
+            background: #fff;
+            border-bottom: 4px solid #15233f;
+        }
+        .hero h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #15233f;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+        .hero .subtitle {
+            font-size: 15px;
+            color: #444;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+        .hero .meta {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.75;
+        }
+        .hero .meta strong { color: #222; }
+
+        /* Presenters block */
+        .panel-block {
+            padding: 28px 50px;
+            background: #f6f8fb;
+            border-bottom: 1px solid #e2e8f1;
+        }
+        .panel-block h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: #15233f;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .panel-list { font-size: 13.5px; color: #222; }
+        .panel-list .row {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            padding: 6px 0;
+        }
+        .panel-list .person { flex: 1; min-width: 0; }
+        .panel-list .name { font-weight: 700; color: #1a1a1a; }
+        .panel-list .affil { color: #555; font-weight: 400; }
+        .panel-list .role {
+            flex-shrink: 0;
+            order: -1;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #15233f;
+            font-weight: 700;
+            text-align: left;
+            width: 100px;
+        }
+
+        .content-wrap { padding: 40px 50px 50px; }
+
+        header { margin-bottom: 40px; padding-bottom: 0; border-bottom: none; }
+
+        .intro { font-size: 14px; line-height: 1.8; color: #333; margin-bottom: 30px; }
+        .intro p { margin-bottom: 12px; }
+
+        .toc {
+            background: #f3f5f9;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 3px solid #15233f;
+            font-size: 13px;
+        }
+        .toc h3 { font-size: 13px; font-weight: 600; margin-bottom: 12px; color: #15233f; }
+        .toc ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+        .toc a { color: #1f3a66; text-decoration: none; font-size: 12px; }
+        .toc a:hover { text-decoration: underline; }
+        .toc .comp { grid-column: 1 / -1; font-weight: 700; color: #15233f; text-transform: uppercase; letter-spacing: 1px; font-size: 11px; margin-top: 6px; }
+
+        .category { margin-bottom: 45px; }
+        .category h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #15233f;
+            border-bottom: 2px solid #c9a35a;
+            padding-bottom: 12px;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+        .component-header {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            background: #15233f;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-left: 5px solid #c9a35a;
+            margin: 0 0 26px;
+        }
+        .component-header:not(:first-of-type) { margin-top: 10px; }
+
+        .file-list { list-style: none; }
+        .file-item { margin-bottom: 14px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .file-item:last-child { border-bottom: none; margin-bottom: 0; }
+        .file-cite { display: block; font-weight: 600; color: #1a1a1a; font-size: 13px; margin-bottom: 3px; }
+        .file-name {
+            display: inline-block;
+            font-weight: 400;
+            color: #1f3a66;
+            text-decoration: none;
+            margin-bottom: 4px;
+            font-size: 12px;
+            word-break: break-word;
+        }
+        .file-name:hover { text-decoration: underline; }
+
+        footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero, .panel-block, .content-wrap { padding-left: 22px; padding-right: 22px; }
+            .cdac-banner { padding: 16px 22px; }
+            .hero h1 { font-size: 24px; }
+            .toc ul { grid-template-columns: 1fr; }
+            .category h2 { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- CDAC BRANDED BANNER -->
+        <div class="cdac-banner">
+            <div class="cdac-mark">
+                Commercial Division Advisory Council
+                <span>New York State Supreme Court &middot; Commercial Division</span>
+            </div>
+            <div class="series-mark">SUMMER LECTURE SERIES &nbsp;·&nbsp; 2026</div>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <h1>AI in Commercial Litigation</h1>
+            <div class="subtitle">Ethics &amp; Hallucinations &middot; Privilege &amp; Work Product &middot; Deepfake Evidence</div>
+            <div class="meta">
+                <strong>Tuesday, June 30, 2026</strong> &nbsp;·&nbsp; 1:00 – 2:00 PM ET &nbsp;·&nbsp; Virtual (Zoom)<br>
+                A program of the Commercial Division Advisory Council Summer Lecture Series.
+            </div>
+        </div>
+
+        <!-- PRESENTERS -->
+        <div class="panel-block">
+            <h3>Presenters</h3>
+            <div class="panel-list">
+                <div class="row"><div class="person"><span class="name">Hon. Richard Platkin</span>, <span class="affil">Justice, Commercial Division, N.Y. Supreme Court, Albany, NY</span></div><span class="role">Presenter</span></div>
+                <div class="row"><div class="person"><span class="name">Katherine B. Forrest</span>, <span class="affil">Paul, Weiss, Rifkind, Wharton &amp; Garrison LLP</span></div><span class="role">Presenter</span></div>
+            </div>
+        </div>
+
+        <div class="content-wrap">
+        <header>
+            <div class="intro">
+                <p>This library collects the primary cases, rules, ethics opinions, and practitioner analyses behind the three components of the program: (1) professional responsibility and AI hallucinations; (2) attorney-client privilege and work-product protection when using legal AI; and (3) the authentication and admissibility of deepfake evidence.</p>
+                <p>Materials are organized by component for quick reference during and after the program. Source library compiled by Hon. Richard Platkin.</p>
+            </div>
+
+            <div class="toc">
+                <h3>Quick Navigation</h3>
+                <ul>
+                    <li class="comp">Component 1 — Ethics &amp; Hallucinations</li>
+                    <li><a href="#c1-sanctions">Sanctions &amp; Hallucination Cases</a></li>
+                    <li><a href="#c1-narrative">Narrative &amp; Secondary</a></li>
+                    <li><a href="#c1-upl">Unauthorized Practice of Law</a></li>
+                    <li><a href="#c1-rules">Rules &amp; Ethics Opinions</a></li>
+                    <li><a href="#c1-local">Local Disclosure / Certification Rules</a></li>
+                    <li class="comp">Component 2 — Privilege &amp; Work Product</li>
+                    <li><a href="#c2-landmark">Landmark Decisions</a></li>
+                    <li><a href="#c2-ny">New York Decisions</a></li>
+                    <li><a href="#c2-discovery">Discovery, Protective Orders &amp; Experts</a></li>
+                    <li><a href="#c2-prompts">AI Prompts as Work Product</a></li>
+                    <li class="comp">Component 3 — Deepfake Evidence</li>
+                    <li><a href="#c3-anchor">NY Anchor &amp; Video-Authentication Lineage</a></li>
+                    <li><a href="#c3-rules">Authentication Rules &amp; Proposals</a></li>
+                    <li><a href="#c3-cases">Cases &amp; Real-World Anchors</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- ============ COMPONENT 1 ============ -->
+        <div class="component-header">Component 1 &nbsp;·&nbsp; Professional Responsibility &amp; Hallucinations</div>
+        <section class="category" id="c1-sanctions">
+            <h2>Sanctions &amp; Hallucination Cases</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>LNU v. Blanche</em>, 9th Cir. (June 3, 2026)</span>
+                    <a href="LNU-v-Blanche-9thCir-Suspension-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Landberg v. City of New York</em>, 2026 N.Y. Slip Op. 03935 (App. Div. 2d Dep't June 23, 2026)</span>
+                    <a href="Landberg-v-NYC-2dDept-AI-Sanction-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Flycatcher Corp. v. Affable Avenue LLC</em>, S.D.N.Y. (Feb. 5, 2026) (Failla, J.)</span>
+                    <a href="Flycatcher-SDNY-Default-Judgment-AI-Misuse.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Whiting v. City of Athens</em>, 6th Cir. (Mar. 13, 2026)</span>
+                    <a href="Whiting-v-Athens-6thCir-15K-Sanctions.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>McCarthy v. DEA</em>, 3d Cir. (Mar. 27, 2026)</span>
+                    <a href="3dCir-First-Circuit-Competence-Violation-AI.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Dec v. Mullin</em>, 7th Cir. (Mar. 30, 2026)</span>
+                    <a href="Dec-v-Mullin-7th-Cir.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>United States v. Farris</em>, No. 25-5623, 6th Cir. (Apr. 3, 2026)</span>
+                    <a href="US-v-Farris-6thCir-AI-Fake-Cites-Apr2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Fletcher v. Experian Info. Sols., Inc.</em>, 168 F.4th 231 (5th Cir. Feb. 18, 2026)</span>
+                    <a href="Fletcher-v-Experian-5thCir-AI-Brief-Feb2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Noland v. Land of the Free, L.P.</em>, 114 Cal. App. 5th 426 (Sept. 12, 2025)</span>
+                    <a href="Noland-CalApp-Multi-Platform-Hallucination-10K.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Cassata v. Michael Macrina Architect, P.C.</em>, N.Y. Sup. Ct. (2026)</span>
+                    <a href="Cassata-NY-SupCt-AI-Sanctions-Appendix.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Sanchez v. 450 Grand Ave. Owner LLC</em>, N.Y. Sup. Ct., Kings Cnty. (Mar. 2026)</span>
+                    <a href="Sanchez-v-450Grand-NYSC-Fabricated-Depo-Testimony.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Labatt USA Operating Co. v. Friends Bev. Grp.</em>, N.Y. Sup. Ct. (Dec. 30, 2025)</span>
+                    <a href="Labatt-v-FriendsBev-NYSC-Dec2025.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>State v. Coleman</em>, 2026-Ohio-965 (Ohio Ct. App. 11th Dist. Mar. 20, 2026)</span>
+                    <a href="State-v-Coleman-Ohio-AI-Generated-AI-Policy.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Cartagena v. Dixon</em>, S.D.N.Y. (Mar. 10, 2026)</span>
+                    <a href="Cartagena-v-Dixon-SDNY-LexisNexis-Rebuttal.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>In re Domestic Partnership of Torres Campos</em>, Cal. Ct. App. 4th Dist. (Mar. 5, 2026)</span>
+                    <a href="Torres-Campos-CalApp-Reddit-Propagation.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Doiban v. Oregon Liquor &amp; Cannabis Comm'n</em>, 347 Or. App. 742 (Mar. 18, 2026)</span>
+                    <a href="Doiban-v-OLCC-Oregon-PerUnit-Sanctions.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Nuvola</em>, Minn. Dist. Ct., 4th Jud. Dist. (Nov. 20, 2025)</span>
+                    <a href="Nuvola-MN-AI-Sanctions-CLE-Penalty.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Couvrette v. Wisnovsky</em>, No. 1:21-cv-00157-CL, D. Or. (Dec. 12, 2025) (initial sanctions opinion)</span>
+                    <a href="Couvrette-v-Wisnovsky-DOr-Sanctions-Dec2025.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Couvrette v. Wisnovsky</em>, No. 1:21-cv-00157-CL, D. Or. (Mar. 23, 2026) (follow-up opinion)</span>
+                    <a href="Couvrette-v-Wisnovsky-DOr-FollowUp-Mar2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>N.Z. v. Fenix Int'l Ltd.</em>, C.D. Cal. (Dec. 12, 2025)</span>
+                    <a href="NZ-v-Fenix-CDCal-AI-Sanctions-Dec2025.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Creditors Adjustment Bureau v. All Season Power LLC</em>, C.D. Cal. (Feb. 13, 2026)</span>
+                    <a href="Creditors-Adjustment-CDCal-Thelma-Louise.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c1-narrative">
+            <h2>Narrative &amp; Secondary</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite">"The Hallucination Crisis: How AI-Generated Fake Citations Are Devastating Legal Careers," The Ethics Reporter (Apr. 2026)</span>
+                    <a href="EthicsReporter-Hallucination-Crisis-Apr2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">"Federal judge withdraws opinion after lawyer points out fake quotes, misstated case outcomes" (2026)</span>
+                    <a href="Judge-Withdraws-Opinion-Fake-AI-Quotes.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">ABA Task Force on Law and Artificial Intelligence — Year 2 Report (Dec. 2025)</span>
+                    <a href="ABA-AI-TaskForce-Year2-Report-Dec2025.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">Slide visuals — hallucination illustrations</span>
+                    <a href="Pro-Hallucination.png" class="file-name">[PNG]</a> &nbsp;
+                    <a href="Dinosaur-Hallucination.png" class="file-name">[PNG]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c1-upl">
+            <h2>Unauthorized Practice of Law &amp; AI-Provider Liability</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>Nippon Life Ins. Co. of Am. v. OpenAI Found.</em>, No. 1:26-cv-02448, N.D. Ill. (filed Mar. 4, 2026) (complaint)</span>
+                    <a href="Nippon-Life-v-OpenAI-NDIll-Complaint-Mar2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Frankfort Digital Servs. v. Kistler (In re Reynoso)</em>, 477 F.3d 1117 (9th Cir. 2007)</span>
+                    <a href="In-re-Reynoso-9thCir-Bankruptcy-Petition-Preparer-2007.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c1-rules">
+            <h2>Rules, Ethics Opinions &amp; AI Policies</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite">22 NYCRR Part 161 (AO/75) — Use of Artificial Intelligence Technology (eff. June 1, 2026)</span>
+                    <a href="NY-Part161-AI-Rules-AO75-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>In re Generative Artificial Intelligence</em>, 2026 OK 19 (Okla. Mar. 23, 2026)</span>
+                    <a href="Oklahoma-SupCt-AI-Order-2026-OK-19.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c1-local">
+            <h2>Local Disclosure / Certification Rules</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite">Standing Order (Boyko, J.), N.D. Ohio</span>
+                    <a href="LocalRule-NDOhio-Boyko-AI-Ban.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">Civil Standing Order (Martínez-Olguín, J.), N.D. Cal. (rev. Nov. 14, 2025)</span>
+                    <a href="LocalRule-NDCal-MartinezOlguin-AI-Certification.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">Individual Rule (Padin, J.), D.N.J. (July 8, 2025)</span>
+                    <a href="LocalRule-DNJ-Padin-AI-Disclosure.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">Local Rule Amendment, N.D. Tex. (eff. Sept. 3, 2024)</span>
+                    <a href="LocalRule-NDTex-AI-Brief-Disclosure.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">Illinois Statewide Policy on Artificial Intelligence in the Courts (eff. Jan. 1, 2025)</span>
+                    <a href="StatePolicy-Illinois-AI-Permitted-Jan2025.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ============ COMPONENT 2 ============ -->
+        <div class="component-header">Component 2 &nbsp;·&nbsp; Attorney-Client Privilege &amp; Work Product</div>
+        <section class="category" id="c2-landmark">
+            <h2>Landmark Privilege Decisions</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>United States v. Heppner</em>, 820 F. Supp. 3d 292 (S.D.N.Y. Feb. 17, 2026) (Rakoff, J.)</span>
+                    <a href="US-v-Heppner-SDNY-Rakoff-Searchable-LEXIS-Feb2026.pdf" class="file-name">[PDF — searchable]</a> &nbsp;
+                    <a href="Heppner-SDNY-Rakoff-No-AI-Privilege.pdf" class="file-name">[PDF — original scan]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>United States v. Heppner</em> — U.S. Attorney's Office, S.D.N.Y., press release (conviction, May 2026)</span>
+                    <a href="Heppner-SDNY-USAO-Press-Release-Conviction-May2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Warner v. Gilbarco, Inc.</em>, E.D. Mich. (Feb. 10, 2026) (Patti, M.J.)</span>
+                    <a href="Warner-v-Gilbarco-EDMich-AI-Not-Discoverable.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c2-ny">
+            <h2>New York Privilege Decisions</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>Assini v. Hayward</em>, Sup. Ct. Nassau Cnty. (June 4, 2026) (Fischer, J.)</span>
+                    <a href="Assini-v-Hayward-NassauCty-OpenAI-Subpoena-Quashed-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Egan Tax &amp; Books Ltd. v. DSJ Advisory Grp., LLC</em>, N.Y. Sup. Ct., Comm. Div. (May 30, 2026) (Masley, J.)</span>
+                    <a href="Egan-Tax-v-DSJ-NYCommDiv-Masley-AI-Privilege-Waiver-May2026.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c2-discovery">
+            <h2>Discovery, Protective Orders &amp; Expert Prompts</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>Morgan v. V2X, Inc.</em>, D. Colo. (2026)</span>
+                    <a href="Morgan-v-V2X-DColo-AI-Protective-Order-2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Tym v. Cerno</em>, D.N.M. (Apr. 22, 2026) (Rozzoni, M.J.)</span>
+                    <a href="Tym-v-Cerno-DNM-ProSe-AI-WorkProduct-Apr2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Jeffries v. Harcros Chems., Inc.</em>, D. Kan. (Mar. 25, 2026) (Mitchell, M.J.)</span>
+                    <a href="Jefferies-v-Harcros-Protective-Order-AI-Tools-DKan-Mar2026.pdf" class="file-name">[PDF — slip]</a> &nbsp;
+                    <a href="Jeffries-v-Harcros-DKan-Reported-AI-Protective-Order-Mar2026.pdf" class="file-name">[PDF — reported]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Conservation Law Found. v. Shell Oil Co.</em>, No. 3:21-cv-00933 (D. Conn.) (docket)</span>
+                    <a href="CLF-v-Shell-DConn-Expert-AI-Prompts-Docket-CourtListener.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>CLF v. Shell</em> — Rule 72(a) Objection (ECF 975, June 1, 2026)</span>
+                    <a href="CLF-v-Shell-ECF975-Rule72-Objection-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>CLF v. Shell</em> — Expert-Discovery Stipulation (ECF 975-2)</span>
+                    <a href="CLF-v-Shell-ECF975-2-Expert-Discovery-Stipulation.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>CLF v. Shell</em> — Discovery Hearing Transcript (ECF 975-3, May 2026)</span>
+                    <a href="CLF-v-Shell-ECF975-3-May2026-Hearing-Transcript.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>CLF v. Shell</em> — Emergency Motion to Stay (ECF 974, June 1, 2026)</span>
+                    <a href="CLF-v-Shell-ECF974-Emergency-Motion-Stay-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>CLF v. Shell</em> — Shell's Response (ECF 979, June 10, 2026)</span>
+                    <a href="CLF-v-Shell-ECF979-Shell-Response-Jun2026.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c2-prompts">
+            <h2>AI Prompts as Work Product (AI-Copyright Suits)</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>Tremblay v. OpenAI, Inc.</em>, 2024 U.S. Dist. LEXIS 110905 (N.D. Cal.)</span>
+                    <a href="Tremblay-v-OpenAI-NDCal-WorkProduct-Prompts-Mag-110905.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Tremblay v. OpenAI, Inc.</em>, 2024 U.S. Dist. LEXIS 141362 (N.D. Cal.)</span>
+                    <a href="Tremblay-v-OpenAI-NDCal-WorkProduct-Prompts-Judge-141362.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ============ COMPONENT 3 ============ -->
+        <div class="component-header">Component 3 &nbsp;·&nbsp; Deepfake Evidence</div>
+        <section class="category" id="c3-anchor">
+            <h2>NY Anchor &amp; Video-Authentication Lineage</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>Matter of M.S.</em>, 2026 N.Y. Slip Op. 00825 (N.Y. Feb. 17, 2026) (Wilson, C.J.)</span>
+                    <a href="Matter-of-MS-NYCtApp-Deepfake-Evidence-2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>People v. Patterson</em>, 93 N.Y.2d 80 (1999)</span>
+                    <a href="People-v-Patterson-NYCtApp-1999-93NY2d80.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>People v. Patterson</em>, 242 A.D.2d 740 (2d Dep't 1997)</span>
+                    <a href="People-v-Patterson-2dDept-1997-242AD2d740.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>People v. Goldman</em>, 35 N.Y.3d 582 (2020)</span>
+                    <a href="People-v-Goldman-NYCtApp-2020-35NY3d582.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>People v. Zeoli</em>, N.Y. App. Div. 3d Dep't (Apr. 9, 2026)</span>
+                    <a href="People-v-Zeoli-3dDept-2026-PostMS-Video-Auth.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>People v. Shaver</em>, N.Y. App. Div. 3d Dep't (May 7, 2026)</span>
+                    <a href="People-v-Shaver-3dDept-2026-PostMS-Video-Auth.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">N.Y. Guide to Evidence Rule 9.14 — Authentication of Video Evidence</span>
+                    <a href="NY-Guide-Evidence-9.14-Video-Authentication-PostMS.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c3-rules">
+            <h2>Authentication Rules &amp; Proposals</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite">Advisory Committee on Evidence Rules — Report (May 17, 2026)</span>
+                    <a href="FRE-901c-707-Advisory-Committee-Report-May2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">Advisory Committee on Evidence Rules — Report (Dec. 2025)</span>
+                    <a href="FRE-901c-Advisory-Committee-Report-Dec2025.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">N.Y. S9390 (Canzoneri-Fitzpatrick; introduced Mar. 6, 2026)</span>
+                    <a href="NY-S9390-Deepfake-Evidence-Bill-Text-2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">NCSC AI Policy Consortium — Bench Card: Unacknowledged AI Evidence &amp; Deepfakes (2026)</span>
+                    <a href="NCSC-Bench-Card-Unacknowledged-AI-Evidence-Deepfakes-2026.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite">NCSC AI Policy Consortium — Bench Card: Acknowledged AI Evidence (2025)</span>
+                    <a href="NCSC-Bench-Card-Acknowledged-AI-Evidence-2025.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="c3-cases">
+            <h2>Cases &amp; Real-World Anchors</h2>
+            <ul class="file-list">
+                <li class="file-item">
+                    <span class="file-cite"><em>Mendones v. Cushman &amp; Wakefield</em>, Cal. Super. Ct., Alameda Cnty. (Sept. 9, 2025)</span>
+                    <a href="Mendones-v-CushmanWakefield-CalSuper-Deepfake-TerminatingSanctions-Sep2025.pdf" class="file-name">[PDF]</a>
+                </li>
+                <li class="file-item">
+                    <span class="file-cite"><em>Burnley v. Valentin</em>, E.D. Va. (Mar. 18, 2026) (Colombell, M.J.)</span>
+                    <a href="Burnley-v-Valentin-EDVa-Audio-Deepfake-Defense-Rejected-Mar2026.pdf" class="file-name">[PDF]</a>
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>
+                Last updated: June 24, 2026<br>
+                Source library compiled by Hon. Richard Platkin, Commercial Division, N.Y. Supreme Court.<br>
+                <span style="font-size: 11px;">Provided for educational and discussion purposes in connection with the CDAC Summer Lecture Series.</span>
+            </p>
+        </footer>
+        </div><!-- /content-wrap -->
+    </div>
+</body>
+</html>
